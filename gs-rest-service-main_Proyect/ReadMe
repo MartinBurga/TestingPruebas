@@ -1,0 +1,112 @@
+📘 Proyecto de Testing Automatizado — README
+📄 Resumen Ejecutivo
+
+Este proyecto implementa un conjunto completo de pruebas automatizadas para una aplicación basada en Java y Spring Boot. Se cubren tres áreas clave:
+
+Pruebas unitarias para validar la lógica de negocio.
+
+Pruebas de integración usando Testcontainers con PostgreSQL real.
+
+Pruebas de contrato usando Pact para simular y validar interacciones con servicios externos.
+
+El objetivo es asegurar calidad, confiabilidad y reproducibilidad en el proceso de desarrollo.
+
+🎯 Objetivo del Proyecto
+
+El propósito principal es aplicar buenas prácticas de testing para garantizar que:
+
+La lógica de negocio se comporte según lo esperado.
+
+La capa de persistencia funcione correctamente con una base de datos real.
+
+La comunicación con servicios externos siga un contrato consistente y validable.
+
+Todo el entorno de pruebas está diseñado para ejecutarse automáticamente tanto en entornos locales como en pipelines CI/CD.
+
+🧪 Métodos Utilizados
+✔️ 1. Pruebas Unitarias (JUnit + Mockito)
+
+Validan reglas de negocio del servicio CommissionService.
+
+Uso de mocks para aislar dependencias.
+
+Cobertura de casos frontera y validación de errores.
+
+✔️ 2. Pruebas de Integración (Testcontainers)
+
+Se levanta un contenedor PostgreSQL efímero para TransactionRepositoryTest.
+
+Permite ejecutar operaciones CRUD reales.
+
+Garantiza que las queries funcionen contra una base real, no simulada.
+
+✔️ 3. Pruebas de Contrato (Pact)
+
+Se valida el endpoint externo /payments/authorize.
+
+Pact genera automáticamente el contrato JSON del proveedor simulado.
+
+Permite a otros equipos(consumers/providers) garantizar compatibilidad.
+
+🛠️ Desarrollo e Implementación
+🧩 Estructura de las Pruebas
+src/test/java/com/udla/testingpractices/
+│
+├── service/            -> Tests unitarios
+│   └── CommissionServiceTest.java
+│
+├── repository/         -> Tests de integración + Testcontainers
+│   └── TransactionRepositoryTest.java
+│
+└── payments/           -> Tests de contrato Pact
+    └── PaymentsAuthorizePactTest.java
+
+⚙️ Funcionamiento general
+
+Las pruebas unitarias se ejecutan sin dependencias externas.
+
+Los tests de integración levantan un contenedor PostgreSQL aislado.
+
+Pact levanta un mock server temporal, genera el contrato y valida la solicitud/respuesta.
+
+🚀 Cómo Ejecutar las Pruebas
+🔧 1. Clonar el repositorio
+git clone <URL-del-repositorio>
+cd <carpeta-del-proyecto>
+
+🐳 2. Requisitos previos
+
+Asegúrate de tener Docker Desktop corriendo (necesario para Testcontainers).
+
+▶️ 3. Ejecutar todas las pruebas
+mvn test
+
+📁 4. Ubicación del contrato Pact generado
+
+Después de correr las pruebas, Pact generará:
+
+target/pacts/
+    checkout-service-payment-service.json
+
+
+Donde se detalla la interacción esperada entre consumer y provider.
+
+📌 Conclusiones
+
+La combinación de pruebas unitarias, integración y contrato permite asegurar calidad total del software.
+
+Testcontainers facilita el uso de bases reales sin necesidad de instalaciones locales.
+
+Pact garantiza que los servicios que consumen APIs externas se mantengan consistentes y sincronizados.
+
+El proyecto es totalmente portable y cualquier desarrollador puede ejecutarlo sin configuración adicional.
+
+📚 Lecciones Aprendidas
+
+La separación clara por capas facilita el testing independiente.
+
+Las herramientas modernas como Testcontainers y Pact reducen riesgos de integración.
+
+Mantener un pom.xml limpio y coherente evita errores de dependencias.
+
+La automatización del testing acelera el desarrollo y previene regresiones.
